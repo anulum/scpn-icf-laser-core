@@ -10,7 +10,7 @@ SCPN ICF Laser Core — README
 
 <div align="center">
   <img src="docs/assets/repo_header.png"
-       alt="SCPN ICF Laser Core — Light Becomes Pressure">
+       alt="Laser optics and a spectral observation plate identify laser-driven research.">
 </div>
 
 # SCPN ICF Laser Core
@@ -23,6 +23,7 @@ SCPN ICF Laser Core — README
 [![License: AGPL-3.0-or-later](https://img.shields.io/badge/License-AGPL--3.0--or--later-blue.svg)](LICENSE)
 [![Commercial license available](https://img.shields.io/badge/Commercial_license-available-success.svg)](mailto:protoscience@anulum.li?subject=SCPN%20ICF%20Laser%20Core%20Commercial%20License)
 [![Sponsor](https://img.shields.io/badge/Sponsor-GitHub%20Sponsors-ea4aaa?logo=githubsponsors&logoColor=white)](https://github.com/sponsors/anulum)
+[![Buy Me a Coffee](https://img.shields.io/badge/Buy%20Me%20a%20Coffee-anulum-ffdd00?logo=buymeacoffee&logoColor=black)](https://buymeacoffee.com/anulum)
 
 Governed device-family repository for laser-driven inertial confinement
 fusion (ICF) systems within the SCPN Reactor Systems Research Group. This
@@ -104,6 +105,84 @@ artefact, and no parameter set describes or validates any real machine. Drive-sc
 configuration facets, not separate claims. No capability has reached any
 evidence-maturity state beyond `computational_prototype`.
 
+## Installation
+
+The package needs Python 3.12 or later. It is installed from this
+repository; it is not on PyPI yet.
+
+```bash
+python3 -m venv .venv
+. .venv/bin/activate
+python -m pip install "scpn-icf-laser-core @ git+https://github.com/anulum/scpn-icf-laser-core.git@v0.1.0"
+```
+
+The optional CAD back-end (B-rep geometry and STEP export) is the `cad`
+extra; it also needs the host's OpenGL utility library (`libglu1-mesa` on
+Debian and Ubuntu):
+
+```bash
+python -m pip install "scpn-icf-laser-core[cad] @ git+https://github.com/anulum/scpn-icf-laser-core.git@v0.1.0"
+```
+
+For an environment whose every download is checked against a hash, install
+from a checkout of the release tag. The build back-end comes from its own
+hash-locked set first, and both packages are then built without build
+isolation, so pip fetches nothing unhashed:
+
+```bash
+git clone --branch v0.1.0 https://github.com/anulum/scpn-icf-laser-core.git
+cd scpn-icf-laser-core
+python -m pip install --require-hashes -r requirements-build.txt
+python -m pip install --no-build-isolation --require-hashes -r requirements-kernels.txt
+python -m pip install --no-build-isolation --no-deps .
+```
+
+## Quick start
+
+Validate a synthetic direct-drive configuration and evaluate two level-0
+closed forms: the energy that burning 30 % of 0.2 mg of deuterium–tritium
+releases, and the target gain it gives against the configured 1.5 MJ
+driver. The parameter set describes no real machine; the registry pin is the
+one this repository binds to.
+
+```python
+from scpn_icf_laser_core import configuration_from_record
+from scpn_icf_laser_core.physics import fusion_yield_mj, target_gain
+
+record = {
+    "identifier": "laser_icf_direct_drive",
+    "driver": {
+        "driver_energy_mj": 1.5,
+        "pulse_duration_ns": 10.0,
+        "wavelength_nm": 350.0,
+    },
+    "target": {
+        "capsule_radius_um": 1700.0,
+        "hohlraum": False,
+        "ignitor_pulse": False,
+    },
+    "registry": {
+        "version": "1.0.0",
+        "digest_sha256": "786d9542ce76c56dd7748fa948b17efed6c073525e527ce90e6d5e29a2d00090",
+    },
+}
+configuration = configuration_from_record(record)
+released = fusion_yield_mj(fuel_mass_mg=0.2, burnup_fraction=0.3)
+print(configuration.digest_sha256())
+print(f"{released:.1f} MJ, gain {target_gain(released, 1.5):.1f}")
+```
+
+It prints the configuration digest, the released energy and the target
+gain:
+
+```text
+5769d211ba72612d565cf596f0bf8474a27677c56debbc5502e63522191faa0f
+20.3 MJ, gain 13.5
+```
+
+`tests/test_readme_quick_start.py` runs this example and compares its output
+with the text above.
+
 ## Architecture
 
 The five-surface boundary and the position of this repository in the SCPN
@@ -141,8 +220,24 @@ REUSE 3.x (`REUSE.toml`).
 
 ## Citation
 
-Citation metadata is provided in [`CITATION.cff`](CITATION.cff). No release,
-version, or DOI exists yet; cite the repository state you inspected.
+Citation metadata is provided in [`CITATION.cff`](CITATION.cff). Version 0.1.0
+is the first release; its archive DOI is added here once Zenodo has issued it.
+
+<p align="center">
+  <a href="https://www.anulum.li">
+    <img src="docs/assets/protoscience_logo.png" height="44" alt="PROTOSCIENCE">
+  </a>
+  <br><br>
+  <a href="https://www.anulum.li">
+    <img src="docs/assets/anulum_logo.png" height="70" alt="ANULUM">
+  </a>
+  &nbsp;&nbsp;&nbsp;&nbsp;
+  <a href="https://www.anulum.li">
+    <img src="docs/assets/fortis_studio_logo.jpg" height="70" alt="Fortis Studio">
+  </a>
+  <br>
+  <em>Developed by <a href="https://www.anulum.li">ANULUM</a> / Fortis Studio under PROTOSCIENCE</em>
+</p>
 
 ## Text and data mining reservation
 

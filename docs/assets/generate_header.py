@@ -6,22 +6,22 @@
 # Contact: www.anulum.li | protoscience@anulum.li
 # SCPN ICF Laser Core — repository header artwork generator
 
-"""Generate the three README header images (1280x640) for this repository.
+"""Generate the two alternative header images (1280x640) for this repository.
 
-Every image is original generated artwork derived from this repository's
-own domain surface — the direct-drive sphere under its symmetric beam
-set, the three owned drive schemes with their hard class invariants,
-and the laser-plasma-instability intensity gate. The right-hand text
-panel states only facts backed by the repository itself.
+Both images are original generated artwork derived from this repository's
+own domain surface — the three owned drive schemes with their hard class
+invariants and the laser-plasma-instability intensity gate. The
+right-hand text panel states only facts backed by the repository itself.
 
 Outputs (written next to this script):
 
-- ``repo_header.png`` — the direct-drive target under converging beams
-  (used by ``README.md``).
 - ``repo_header_drive_schemes.png`` — direct, indirect and fast/shock
   ignition side by side.
 - ``repo_header_lpi_bound.png`` — the shaped pulse under the
   declared laser-plasma-instability bound.
+
+The README header image ``repo_header.png`` is supplied artwork, described
+by ``repo_header.xmp``; this script does not write it.
 
 Generation-time tooling only: requires ``numpy`` and ``matplotlib``,
 which are deliberately not part of the pinned development lock. Run as
@@ -207,98 +207,6 @@ def _target_glow(
         cmap=_glow_cmap(),
         alpha=0.95,
     )
-
-
-def generate_direct_drive() -> None:
-    """Generate ``repo_header.png``: the direct-drive sphere."""
-    plt = _pyplot()
-    fig = plt.figure(figsize=(WIDTH_IN, HEIGHT_IN), dpi=DPI, facecolor=BG)
-    ax = _art_axes(fig)
-    ax.set_xlim(-2.9, 2.9)
-    ax.set_ylim(-1.45, 1.45)
-    ax.set_aspect("equal")
-
-    _target_glow(ax, 0.0, 0.0, 0.42, 1.15)
-    theta = np.linspace(0.0, 2.0 * np.pi, 200)
-    ax.plot(
-        0.42 * np.cos(theta),
-        0.42 * np.sin(theta),
-        color=CYAN,
-        lw=1.9,
-        alpha=0.95,
-    )
-    ax.plot(
-        0.62 * np.cos(theta),
-        0.62 * np.sin(theta),
-        color=PROBE,
-        lw=0.7,
-        alpha=0.45,
-    )
-
-    beam_count = 12
-    for index in range(beam_count):
-        angle = 2.0 * np.pi * index / beam_count + np.pi / beam_count
-        outer = (2.75 * np.cos(angle), 1.38 * np.sin(angle))
-        inner = (0.72 * np.cos(angle), 0.72 * np.sin(angle))
-        ax.annotate(
-            "",
-            xy=inner,
-            xytext=outer,
-            arrowprops={
-                "arrowstyle": "-|>",
-                "color": GOLD,
-                "lw": 1.6,
-                "alpha": 0.8,
-                "mutation_scale": 10,
-            },
-        )
-    ax.text(
-        -2.75,
-        1.3,
-        "symmetric beam set",
-        color=GOLD,
-        fontsize=8.5,
-        fontfamily="monospace",
-        alpha=0.9,
-    )
-
-    ax.annotate(
-        "",
-        xy=(0.30, 0.30),
-        xytext=(0.58, 0.58),
-        arrowprops={"arrowstyle": "->", "color": "white", "lw": 1.1, "alpha": 0.7},
-    )
-    ax.text(
-        0.66,
-        0.66,
-        "ablation drive",
-        color="white",
-        fontsize=7.5,
-        fontfamily="monospace",
-        alpha=0.8,
-    )
-    ax.text(
-        0,
-        -0.78,
-        "spherical implosion",
-        color=PROBE,
-        fontsize=7.5,
-        fontfamily="monospace",
-        ha="center",
-        alpha=0.9,
-    )
-
-    ax.text(
-        0,
-        -1.36,
-        "laser_icf_direct_drive · uniform illumination, declared symmetry",
-        color="#445566",
-        fontsize=7.5,
-        fontfamily="monospace",
-        ha="center",
-    )
-    _text_panel(fig, "Light Becomes Pressure")
-    _save(fig, plt, "repo_header.png")
 
 
 def generate_drive_schemes() -> None:
@@ -602,6 +510,5 @@ def generate_lpi_bound() -> None:
 
 
 if __name__ == "__main__":
-    generate_direct_drive()
     generate_drive_schemes()
     generate_lpi_bound()
