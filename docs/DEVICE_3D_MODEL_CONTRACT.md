@@ -25,7 +25,7 @@ model.
 ## The two tiers
 
 | Tier | Schema | Built by |
-|---|---|---|
+| --- | --- | --- |
 | G1, tessellated | `scpn.laser-icf-3d-model.v1` | `build_device_model` |
 | G2, B-rep | `scpn.laser-icf-cad-model.v1` | `build_device_cad` |
 
@@ -35,7 +35,7 @@ Both schemas are at version `1.0.0`. Tier G2 requires the optional
 ## Units and frame
 
 | | |
-|---|---|
+| --- | --- |
 | length | metre |
 | handedness | right |
 | axis | `z` along the hohlraum axis |
@@ -48,13 +48,13 @@ nowhere else.
 ## The bodies depend on the configuration
 
 | Identifier | Bodies, in order |
-|---|---|
+| --- | --- |
 | `laser_icf_direct_drive` | `ablator_shell`, `fuel_ice_shell`, `fuel_vapour_core` |
 | `laser_icf_fast_or_shock_ignition` | `ablator_shell`, `fuel_ice_shell`, `fuel_vapour_core` |
 | `laser_icf_indirect_drive` | the three above, then `hohlraum_wall` |
 
 | Body | Role | Material token | Shape |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | `ablator_shell` | `ablator` | `plastic_ablator` | spherical shell |
 | `fuel_ice_shell` | `fuel` | `solid_fuel_ice` | spherical shell |
 | `fuel_vapour_core` | `fuel` | `fuel_vapour` | sphere |
@@ -69,7 +69,7 @@ refuse rather than default.
 ## Where each dimension comes from
 
 | Dimension | Home |
-|---|---|
+| --- | --- |
 | capsule outer radius | `TargetDeclaration.capsule_radius_um` |
 | ablator thickness | `CapsuleDeclaration.ablator_thickness_um` |
 | fuel thickness | `CapsuleDeclaration.fuel_thickness_um` |

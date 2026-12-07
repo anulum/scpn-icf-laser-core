@@ -99,7 +99,7 @@ simple ceiling.** Scanning every count from 30 to 75 on this family's
 own bodies gives three regimes:
 
 | ring counts | behaviour |
-|---|---|
+| --- | --- |
 | 30 to 39 | every count exact, to 7e-15 relative |
 | 40 to 61 | mixed: every even count refuses, every odd count is exact |
 | 62 and above | every count refuses |
@@ -119,7 +119,7 @@ here; the mechanism belongs to the back-end.
 solid spheres:
 
 | radius | first refusal |
-|---|---|
+| --- | --- |
 | 1.000 mm | 34 |
 | 1.503 mm (this family's cavity) | 40 |
 | 1.800 mm | 42 |

@@ -17,7 +17,7 @@ IEEE-754 binary64 on the Python floor (lengths in µm, densities in g/cm³,
 pressures in Gbar and Mbar, energies in kJ and MJ):
 
 | Module | Kernels | Operations |
-|---|---|---|
+| --- | --- | --- |
 | `physics/ignition.py` | ignition floors (Eq. 3-5), DT pressure, pressure for a radius (Eq. 3-6), pressure floor (Eq. 3-7), radius ceiling (Eq. 3-8), hot-spot energy `2 pi P R^3` | `* /`, `sqrt`, `pi`, **`pow`** (cube) |
 | `physics/implosion.py` | DT adiabat `P / (2.2 rho^(5/3))`, IFAR, convergence ratio, absorbed energy, hydrodynamic efficiency | `* / -`, **`pow`** (real power 5/3) |
 | `physics/yield_and_gain.py` | D-T specific energy, spherical shell mass `4/3 pi (R^3 - r^3) rho`, yield, gain | `* / -`, `pi`, **`pow`** (cubes) |
@@ -52,14 +52,14 @@ performance measurement. Parameters: 20000 closed-form points and
 ### `closed_forms` (hot-spot, adiabat, aspect-ratio, shell-mass and yield closed forms per point)
 
 | Backend | P50 µs/point | P95 µs/point | P99 µs/point | mean µs/point | throughput points/s | status |
-|---|---|---|---|---|---|---|
+| --- | --- | --- | --- | --- | --- | --- |
 | `python_floor` (public API) | 3.273 | 3.613 | 3.866 | 3.226 | 305543 | measured |
 | `rust_native` | — | — | — | — | — | unavailable: no native crate |
 
 ### `level0_record` (composed record with canonical bytes per point)
 
 | Backend | P50 µs/record | P95 µs/record | P99 µs/record | mean µs/record | throughput records/s | status |
-|---|---|---|---|---|---|---|
+| --- | --- | --- | --- | --- | --- | --- |
 | `python_floor` (public API) | 77.472 | 88.325 | 133.873 | 74.626 | 12908 | measured |
 | `rust_native` | — | — | — | — | — | unavailable: no native crate |
 
