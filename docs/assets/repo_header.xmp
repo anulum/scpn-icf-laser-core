@@ -26,11 +26,9 @@ SCPN-ICF-LASER-CORE — README illustration metadata
           <rdf:li>SCPN-ICF-LASER-CORE</rdf:li>
           <rdf:li>SCPN Reactor Systems</rdf:li>
           <rdf:li>fusion device</rdf:li>
-          <rdf:li>AI-generated scientific illustration</rdf:li>
         </rdf:Bag>
       </dc:subject>
       <dc:identifier>urn:sha256:08d14f671d3efde762ec6a8ba59f9a6c4b994824dd3072f808ac223de5b4b828</dc:identifier>
-      <dc:source>Original illustration urn:sha256:4b657a0040d8620fcaf0f9f3b9de7cdde0e18aa0ced21899b29f16e52000dfca. Official white emblem urn:sha256:eb41d4bdf105d2deca838c3acb482d6966015824fe8d448a7da0b5f27c5fa596.</dc:source>
       <dc:type>Illustration</dc:type>
       <dc:format>image/png</dc:format>
     </rdf:Description>
