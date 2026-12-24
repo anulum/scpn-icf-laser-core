@@ -47,6 +47,8 @@ from scpn_icf_laser_core.geometry import (
     build_device_cad,
 )
 
+pytestmark = pytest.mark.cad
+
 #: The back-end's first refusal on this family's bodies, one step above
 #: the default: thirty-nine is exact, forty is not. Asserting the step
 #: immediately above the default is what locates it; a number far above

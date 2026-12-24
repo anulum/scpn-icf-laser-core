@@ -42,35 +42,34 @@ from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any, Final
 
-ROOT: Final = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT / "src"))
-
-from scpn_icf_laser_core.configuration import (  # noqa: E402
+from scpn_icf_laser_core.configuration import (
     DeviceConfiguration,
     RegistryBinding,
 )
-from scpn_icf_laser_core.parameters import (  # noqa: E402
+from scpn_icf_laser_core.parameters import (
     LaserDriver,
     TargetDeclaration,
 )
-from scpn_icf_laser_core.physics import (  # noqa: E402
+from scpn_icf_laser_core.physics import (
     CapsuleDeclaration,
     ImplosionDeclaration,
     level0_physics,
 )
-from scpn_icf_laser_core.physics.ignition import (  # noqa: E402
+from scpn_icf_laser_core.physics.ignition import (
     hot_spot_energy_kj,
     hot_spot_pressure_floor_gbar,
     hot_spot_radius_ceiling_um,
 )
-from scpn_icf_laser_core.physics.implosion import (  # noqa: E402
+from scpn_icf_laser_core.physics.implosion import (
     dt_adiabat,
     in_flight_aspect_ratio,
 )
-from scpn_icf_laser_core.physics.yield_and_gain import (  # noqa: E402
+from scpn_icf_laser_core.physics.yield_and_gain import (
     fusion_yield_mj,
     spherical_shell_mass_mg,
 )
+
+ROOT: Final = Path(__file__).resolve().parents[1]
 
 SCHEMA: Final = "scpn-icf-laser-core.level0-physics-benchmark.v1"
 NATIVE_STATUS: Final = (
@@ -257,7 +256,7 @@ def provenance() -> dict[str, Any]:
     if git is not None:
         with contextlib.suppress(OSError):
             # A fixed argument vector with the resolved executable; no shell.
-            commit = subprocess.run(  # noqa: S603
+            commit = subprocess.run(
                 [git, "rev-parse", "HEAD"],
                 cwd=ROOT,
                 capture_output=True,
