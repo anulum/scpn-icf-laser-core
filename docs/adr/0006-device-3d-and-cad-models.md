@@ -215,9 +215,6 @@ back-end cannot go higher" to "higher is erratic and its margin is
 zero". Two rounds of correction on one finding is the cost of having
 reported an endpoint sweep as a boundary in the first place.
 
-Incident record:
-`.coordination/incidents/INCIDENT_2026-09-04T1315_ring_ceiling_reported_without_measuring_the_boundary.md`.
-
 ## Consequences
 
 - Two capabilities are declared, `device_3d_model` and
